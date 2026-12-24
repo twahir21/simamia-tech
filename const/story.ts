@@ -16,22 +16,24 @@ export interface SceneCopy {
 const SHORTENED = "Kutoka kwenye msimbo wa Simamia App, umefupishwa.";
 
 /**
- * One real sale: azam 1 x 600 and doffi 3 x 1,000 = TZS 3,600, cash. The same
- * sale is on both screenshots (simamia-kikapu.webp and simamia-historia.webp).
+ * The cart on simamia-kikapu-2026-12.webp: 2,800 + 1,900 + 600 = TSh 5,300, cash. It
+ * was not saved yet, so simamia-historia-2026-12.webp does not list it, and the number
+ * shows only the app's format (SALE-date-device-counter).
  */
 export const SALE = {
-  number: "SALE-1787647153665-HASIJA",
-  total: "3,600",
+  number: "SALE-20261224-…",
+  total: "5,300",
   items: [
-    { name: "azam", qty: 1, price: "600" },
-    { name: "doffi", qty: 3, price: "1,000" },
+    { name: "Mchele 1kg", qty: 1, price: "2,800" },
+    { name: "Sukari 1kg", qty: 1, price: "1,900" },
+    { name: "Azam", qty: 1, price: "600" },
   ],
 };
 
 export const SCENES: SceneCopy[] = [
   {
     title: "Muuzaji anabonyeza mara moja",
-    text: "Bidhaa mbili, TZS 3,600, taslimu. Kwake kazi imeisha.",
+    text: "Bidhaa tatu, TSh 5,300, taslimu. Kwake kazi imeisha.",
     skill: "Muundo wa programu ya simu",
   },
   {
@@ -50,8 +52,8 @@ export const SCENES: SceneCopy[] = [
     skill: "Backend na API",
   },
   {
-    title: "Mwenye duka anaona mauzo ya leo",
-    text: "Mauzo matano, TZS 10,800. Hakuna kupiga hesabu kwenye daftari.",
+    title: "Mwenye duka anaona mapato yote",
+    text: "Jumla ni TSh 549,700, na kila siku ina jumla yake. Hakuna kupiga hesabu kwenye daftari.",
     skill: "Queries",
   },
   {
@@ -123,17 +125,16 @@ export const SEND_TO_SERVER: Excerpt = {
 };
 
 /** mobile/db/sales.sqlite.ts, getSalesSummary */
-export const TODAY_TOTAL: Excerpt = {
+export const REVENUE_TOTAL: Excerpt = {
   file: "sales.sqlite.ts",
   lines: [
     "SELECT",
-    "  COALESCE(SUM(CASE",
-    "    WHEN DATE(createdAt, 'localtime')",
-    "       = DATE('now', 'localtime')",
-    "    THEN totalAmount ELSE 0",
-    "  END), 0) AS todayTotal",
+    "  COALESCE(SUM(totalAmount), 0)",
+    "    AS totalRevenue,",
+    "  …",
+    "  COUNT(*) AS transactionCount",
     "FROM sales",
   ],
-  highlight: [5],
+  highlight: [1, 2],
   caption: SHORTENED,
 };

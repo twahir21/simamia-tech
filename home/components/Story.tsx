@@ -6,7 +6,7 @@ import { CodePanel } from "@/components/CodePanel";
 import { Phone } from "@/components/Phone";
 import { buttonOutline, buttonPrimary } from "@/components/buttons";
 import { whatsappHref } from "@/const/contact";
-import { SALE, SAVE_BUTTON, SAVE_LOCALLY, SCENES, SEND_TO_SERVER, TODAY_TOTAL } from "@/const/story";
+import { SALE, SAVE_BUTTON, SAVE_LOCALLY, SCENES, SEND_TO_SERVER, REVENUE_TOTAL } from "@/const/story";
 import { StoryProgress } from "@/home/components/StoryProgress";
 
 const PHONE_SIZES = "(min-width: 1024px) 290px, 260px";
@@ -85,7 +85,7 @@ function Delivery() {
       <div className="delivery-line absolute right-10 h-[3px] bg-sky lg:h-[5px]" />
       <div className="parcel-track absolute left-0 right-[13rem]">
         <div className="w-max rounded-lg bg-white px-3 py-2 text-sm font-bold text-ink tabular-nums shadow-[0_8px_20px_-6px_rgba(2,16,32,0.6)]">
-          TZS {SALE.total}
+          TSh {SALE.total}
         </div>
       </div>
       <div className="relative flex h-20 w-20 flex-col items-center justify-center gap-1 rounded-xl bg-simamia text-sm font-semibold text-white">
@@ -109,7 +109,7 @@ export function StorySection() {
           Fuata mauzo moja ndani ya mfumo wetu.
         </h1>
         <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-[var(--story-soft)] lg:text-xl">
-          Haya ni mauzo ya TZS 3,600 kwenye Simamia App. Tazama kinachotokea baada ya muuzaji kubonyeza kitufe.
+          Haya ni mauzo ya TSh 5,300 kwenye Simamia App. Tazama kinachotokea baada ya muuzaji kubonyeza kitufe.
         </p>
       </div>
 
@@ -117,11 +117,11 @@ export function StorySection() {
         <Scene n={1}>
           <div className="stage-phone">
             <Phone
-              src="/screens/simamia-kikapu.webp"
-              alt="Kikapu kwenye Simamia App: azam 1, doffi 3, jumla TZS 3,600, na kitufe cha Hifadhi mauzo"
+              src="/screens/simamia-kikapu-2026-12.webp"
+              alt="Kikapu kwenye Simamia App: Mchele 1kg, Sukari 1kg na Azam, jumla TSh 5,300, na kitufe cha Hifadhi"
               sizes={PHONE_SIZES}
             >
-              <span aria-hidden className="press absolute left-[3.1%] top-[81%] h-[6.1%] w-[30.8%] rounded-lg" />
+              <span aria-hidden className="press absolute left-[3.6%] top-[92.1%] h-[6.6%] w-[92.8%] rounded-lg" />
             </Phone>
           </div>
         </Scene>
@@ -149,17 +149,17 @@ export function StorySection() {
         <Scene n={5}>
           <div className="stage-phone">
             <Phone
-              src="/screens/simamia-historia.webp"
-              alt="Historia ya mauzo kwenye Simamia App: mauzo ya TZS 3,600 yapo juu, na jumla ya leo ni TZS 10,800"
+              src="/screens/simamia-historia-2026-12.webp"
+              alt="Historia ya mauzo kwenye Simamia App: jumla ya mapato ni TSh 549,700, na mauzo yamepangwa kwa siku"
               sizes={PHONE_SIZES}
             >
-              <span aria-hidden className="press absolute left-[49.2%] top-[12.7%] h-[13%] w-[40.6%] rounded-xl" />
+              <span aria-hidden className="press absolute left-[3.6%] top-[13.3%] h-[10.1%] w-[46.3%] rounded-xl" />
             </Phone>
           </div>
           <div className="stage-panel">
-            <CodePanel excerpt={TODAY_TOTAL}>
+            <CodePanel excerpt={REVENUE_TOTAL}>
               <p className="flex justify-between border-t border-white/15 px-3 py-3 font-mono text-sm sm:px-4">
-                todayTotal <strong>10800</strong>
+                totalRevenue <strong>549700</strong>
               </p>
             </CodePanel>
           </div>

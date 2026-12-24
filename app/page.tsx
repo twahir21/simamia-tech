@@ -12,9 +12,9 @@ import { ProductsSection } from "@/home/components/Products";
 import { ZoomSection } from "@/home/components/Zoom";
 
 export const metadata: Metadata = pageMetadata({
-  title: `${COMPANY_NAME} | Programu za simu, tovuti na mifumo ya biashara Tanzania`,
+  title: `${COMPANY_NAME} | Tovuti, App na Mifumo Tanzania`,
   description:
-    "Simamia Tech Solution ni kampuni ya teknolojia Dar es Salaam. Tunajenga programu za simu, tovuti na mifumo ya biashara. Watengenezaji wa Simamia App na Simamia Chombo.",
+    "Simamia Tech Solution ni kampuni ya teknolojia Dar es Salaam. Tunajenga tovuti, app za simu na mifumo ya biashara. Watengenezaji wa Simamia App.",
   path: "/",
   image: COMPANY_IMAGE,
 });

@@ -19,7 +19,7 @@ import { PRODUCTS } from "@/const/products";
 import { WorkCard } from "@/home/components/Clients";
 
 export const metadata: Metadata = pageMetadata({
-  title: `${FOUNDER.name} (${FOUNDER.alias}) | Portfolio, mwanzilishi wa ${COMPANY_NAME}`,
+  title: `${FOUNDER.name} (${FOUNDER.alias}): Portfolio | ${COMPANY_NAME}`,
   description: `Portfolio ya ${FOUNDER.name}, software engineer Dar es Salaam na mwanzilishi wa ${COMPANY_NAME}. Tazama kazi zake, ujuzi, CV na mawasiliano.`,
   path: "/founder",
   image: FOUNDER_IMAGE,
@@ -143,14 +143,14 @@ export default function FounderPage() {
                 <div className="flex h-72 items-start justify-center gap-5 self-end sm:h-96 lg:h-[26rem]">
                   <div data-lift="45" className="w-1/2 max-w-[15rem]">
                     <Phone
-                      src="/screens/simamia-historia.webp"
-                      alt="Simamia App: historia ya mauzo na jumla ya mapato ya leo"
+                      src="/screens/simamia-historia-2026-12.webp"
+                      alt="Simamia App: historia ya mauzo na jumla ya mapato"
                       sizes="(min-width: 1024px) 240px, 45vw"
                     />
                   </div>
                   <div data-lift="85" className="mt-12 w-1/2 max-w-[15rem]">
                     <Phone
-                      src="/screens/simamia-ripoti.webp"
+                      src="/screens/simamia-ripoti-2026-12.webp"
                       alt="Simamia App: orodha ya ripoti za biashara, ikiwemo faida, stoo na madeni"
                       sizes="(min-width: 1024px) 240px, 45vw"
                     />

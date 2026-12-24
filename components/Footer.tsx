@@ -7,6 +7,7 @@ import { COMPANY_NAME } from "@/const/company";
 import { CONTACT_EMAIL, PHONE_DISPLAY, START_PROJECT_HREF, WHATSAPP_HREF } from "@/const/contact";
 import { FOUNDER } from "@/const/founder";
 import { PRODUCTS } from "@/const/products";
+import { SERVICES, servicePath } from "@/const/services";
 
 /** The arrow from the logo, where the page's line ends. */
 function ArrowTip({ className }: { className: string }) {
@@ -83,6 +84,13 @@ export function Footer({ contact = COMPANY_CONTACT }: { contact?: Contact }) {
             &copy; {new Date().getFullYear()} {COMPANY_NAME}, {FOUNDER.location}
           </p>
           <ul className="flex flex-wrap gap-x-7 gap-y-1">
+            {SERVICES.map((s) => (
+              <li key={s.slug}>
+                <Link href={servicePath(s)} className="inline-block py-2 hover:text-white hover:underline">
+                  {s.name}
+                </Link>
+              </li>
+            ))}
             {PRODUCTS.filter((p) => p.href).map((p) => (
               <li key={p.name}>
                 <a

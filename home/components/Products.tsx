@@ -99,14 +99,14 @@ export function ProductsSection() {
         <div className="flex items-start justify-center gap-4 lg:gap-8">
           <div className="drift w-[46%] max-w-[17rem]" style={{ "--drift": "1.5rem" } as React.CSSProperties}>
             <Phone
-              src="/screens/simamia-historia.webp"
-              alt="Simamia App: historia ya mauzo na jumla ya mapato ya leo"
+              src="/screens/simamia-historia-2026-12.webp"
+              alt="Simamia App: historia ya mauzo na jumla ya mapato"
               sizes="(min-width: 1024px) 272px, 45vw"
             />
           </div>
           <div className="drift mt-16 w-[46%] max-w-[17rem]" style={{ "--drift": "3.5rem" } as React.CSSProperties}>
             <Phone
-              src="/screens/simamia-kikapu.webp"
+              src="/screens/simamia-kikapu-2026-12.webp"
               alt="Simamia App: kikapu cha mauzo"
               sizes="(min-width: 1024px) 272px, 45vw"
             />

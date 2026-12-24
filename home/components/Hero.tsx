@@ -1,10 +1,15 @@
+import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa6";
 import { BrandLine } from "@/components/BrandLine";
 import { Phone } from "@/components/Phone";
 import { buttonOutline, buttonPrimary } from "@/components/buttons";
 import { START_PROJECT_HREF, WHATSAPP_HREF } from "@/const/contact";
 import { ZOOM_LETTER_X } from "@/const/layout";
+import { SERVICES, servicePath } from "@/const/services";
 import { HeroVisual } from "./HeroVisual";
+
+const [WEBSITES, APPS, SYSTEMS] = SERVICES;
+const serviceLink = "font-semibold text-simamia underline decoration-simamia/40 underline-offset-4 hover:decoration-simamia";
 
 export function HeroSection() {
   return (
@@ -31,7 +36,9 @@ export function HeroSection() {
             </span>
           </h1>
           <p className="hero-in mt-6 max-w-[44ch] text-lg leading-relaxed text-body lg:text-xl" style={{ "--i": 1 } as React.CSSProperties}>
-            Programu za simu, tovuti na mifumo ya biashara, kwa Kiswahili na kwa matumizi ya kila siku.
+            <Link href={servicePath(APPS)} className={serviceLink}>Programu za simu</Link>,{" "}
+            <Link href={servicePath(WEBSITES)} className={serviceLink}>tovuti</Link> na{" "}
+            <Link href={servicePath(SYSTEMS)} className={serviceLink}>mifumo ya biashara</Link>, kwa Kiswahili na kwa matumizi ya kila siku.
           </p>
           <div className="hero-in mt-9 flex flex-col gap-3 sm:flex-row" style={{ "--i": 2 } as React.CSSProperties}>
             <a href={START_PROJECT_HREF} className={buttonPrimary}>
@@ -47,15 +54,15 @@ export function HeroSection() {
         <HeroVisual>
           <div className="hero-in w-[52%]" style={{ "--i": 2 } as React.CSSProperties}>
             <Phone
-              src="/screens/simamia-kikapu.webp"
-              alt="Simamia App: kikapu chenye bidhaa mbili na jumla ya mauzo"
+              src="/screens/simamia-kikapu-2026-12.webp"
+              alt="Simamia App: kikapu chenye bidhaa tatu na jumla ya mauzo"
               sizes="(min-width: 1024px) 250px, 50vw"
               preload
             />
           </div>
           <div className="hero-in -ml-[7%] mt-[16%] w-[52%]" style={{ "--i": 4 } as React.CSSProperties}>
             <Phone
-              src="/screens/simamia-ripoti.webp"
+              src="/screens/simamia-ripoti-2026-12.webp"
               alt="Simamia App: orodha ya ripoti za biashara, ikiwemo faida, stoo na madeni"
               sizes="(min-width: 1024px) 250px, 50vw"
             />

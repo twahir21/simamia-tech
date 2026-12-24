@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { SmoothScrollProvider } from "@/components/Scroll";
 import { COMPANY_NAME } from "@/const/company";
-import { COMPANY_IMAGE, pageMetadata } from "@/const/seo";
+import { APP_JSON_LD, COMPANY_IMAGE, pageMetadata } from "@/const/seo";
 import { StorySection } from "@/home/components/Story";
 
 export const metadata: Metadata = pageMetadata({
@@ -17,6 +18,7 @@ export const metadata: Metadata = pageMetadata({
 export default function SimamiaAppPage() {
   return (
     <SmoothScrollProvider>
+      <JsonLd data={APP_JSON_LD} />
       <Navbar />
       <main>
         <StorySection />

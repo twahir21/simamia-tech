@@ -23,6 +23,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: COMPANY_NAME,
   applicationName: COMPANY_NAME,
+  // Lets Google show full snippets and large image previews.
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 },
+  },
 };
 
 export default function RootLayout({

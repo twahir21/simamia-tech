@@ -38,10 +38,10 @@ Built with Next.js 16, React 19, Tailwind CSS 4, GSAP and Lenis.
 
 | Path | Contents |
 |---|---|
-| `app/` | Pages: home, `/founder`, `/simamia-app` |
+| `app/` | Pages: home, `/founder`, `/simamia-app`, `/huduma/<slug>` |
 | `home/components/` | Sections of the home page and the Simamia App story |
 | `components/` | Shared parts: navbar, footer, scrolling, back-to-top button |
-| `const/` | Text and data: products, client work, contacts, founder |
+| `const/` | Text and data: products, services, client work, contacts, founder, SEO |
 | `public/` | Images, logos and downloads |
 | `brand/` | Source logos and the business card |
 | `PRODUCT.md` | Audience, voice and brand rules |

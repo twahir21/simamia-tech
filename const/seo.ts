@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { COMPANY_NAME, COMPANY_SHORT_NAME, SITE_URL } from "./company";
 import { CONTACT_EMAIL, PHONE_DISPLAY } from "./contact";
 import { FOUNDER, FOUNDER_SKILLS, FOUNDER_SOCIALS } from "./founder";
+import { SERVICES, servicePath, type Service } from "./services";
 
 interface Page {
   title: string;
@@ -29,7 +30,66 @@ export const FOUNDER_IMAGE = { url: "/og/twahir-sudy.png", alt: `${FOUNDER.name}
 
 const COMPANY_ID = `${SITE_URL}/#company`;
 const FOUNDER_ID = `${SITE_URL}/founder#person`;
+const APP_ID = "https://simamia.co.tz/#application";
 const ADDRESS = { "@type": "PostalAddress", addressLocality: "Dar es Salaam", addressCountry: "TZ" };
+
+/** The path from the home page to a page, as Google shows it in results. */
+function breadcrumb(name: string, path: string) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: COMPANY_NAME, item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name, item: `${SITE_URL}${path}` },
+    ],
+  };
+}
+
+function serviceNode(s: Service) {
+  const url = `${SITE_URL}${servicePath(s)}`;
+  return {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: s.name,
+    description: s.description,
+    url,
+    areaServed: { "@type": "Country", name: "Tanzania" },
+    provider: { "@type": "Organization", "@id": COMPANY_ID, name: COMPANY_NAME, url: `${SITE_URL}/` },
+  };
+}
+
+export const serviceJsonLd = (s: Service) => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    serviceNode(s),
+    breadcrumb(s.name, servicePath(s)),
+    {
+      "@type": "FAQPage",
+      inLanguage: "sw",
+      mainEntity: s.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ],
+});
+
+export const APP_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": APP_ID,
+      name: "Simamia App",
+      url: "https://simamia.co.tz",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Android, Web",
+      inLanguage: ["sw", "en"],
+      creator: { "@type": "Organization", "@id": COMPANY_ID, name: COMPANY_NAME, url: `${SITE_URL}/` },
+    },
+    breadcrumb("Simamia App", "/simamia-app"),
+  ],
+};
 
 /** Tells search engines that the company and its founder belong together. */
 export const COMPANY_JSON_LD = {
@@ -45,6 +105,15 @@ export const COMPANY_JSON_LD = {
       email: CONTACT_EMAIL,
       telephone: PHONE_DISPLAY,
       address: ADDRESS,
+      areaServed: { "@type": "Country", name: "Tanzania" },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        telephone: PHONE_DISPLAY,
+        email: CONTACT_EMAIL,
+        availableLanguage: ["Swahili", "English"],
+      },
+      makesOffer: SERVICES.map((s) => ({ "@type": "Offer", itemOffered: serviceNode(s) })),
       founder: { "@type": "Person", "@id": FOUNDER_ID, name: FOUNDER.name, url: `${SITE_URL}/founder` },
     },
     {
@@ -62,6 +131,7 @@ export const COMPANY_JSON_LD = {
 export const FOUNDER_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
+  breadcrumb: breadcrumb(FOUNDER.name, "/founder"),
   url: `${SITE_URL}/founder`,
   inLanguage: "sw",
   mainEntity: {
