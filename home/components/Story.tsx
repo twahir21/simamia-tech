@@ -4,7 +4,7 @@ import { FaWhatsapp } from "react-icons/fa6";
 import { RailLine } from "@/components/BrandLine";
 import { CodePanel } from "@/components/CodePanel";
 import { Phone } from "@/components/Phone";
-import { buttonOutline, buttonPrimary } from "@/components/buttons";
+import { buttonOutline, buttonPrimary, buttonRow } from "@/components/buttons";
 import { whatsappHref } from "@/const/contact";
 import { SALE, SAVE_BUTTON, SAVE_LOCALLY, SCENES, SEND_TO_SERVER, REVENUE_TOTAL } from "@/const/story";
 import { StoryProgress } from "@/home/components/StoryProgress";
@@ -27,9 +27,9 @@ function Scene({ n, dark, children }: SceneProps) {
   return (
     <div className={`scene ${dark ? "scene-dark" : ""}`} style={{ "--n": n } as React.CSSProperties}>
       <div data-scene-text={n} className="scene-text">
-        <h2 className="font-display text-[clamp(2rem,3.4vw,3.25rem)] leading-[1.1] text-balance">{title}</h2>
-        <p className="mt-4 max-w-[36ch] text-lg leading-relaxed text-[var(--story-soft)] lg:text-xl">{text}</p>
-        <p className="mt-5 font-semibold text-[var(--story-accent)]">{skill}</p>
+        <h2 className="font-display text-[clamp(1.75rem,3.4vw,3.25rem)] leading-[1.1] text-balance">{title}</h2>
+        <p className="mt-3 max-w-[36ch] text-[1.0625rem] lg:mt-4 leading-relaxed text-[var(--story-soft)] lg:text-xl">{text}</p>
+        <p className="mt-2 font-semibold lg:mt-5 text-[var(--story-accent)]">{skill}</p>
       </div>
       <div data-visual={n} className="scene-visual">
         {children}
@@ -81,7 +81,7 @@ function SaleRecords() {
 /** The saved sale leaves the phone and follows the line to the server. */
 function Delivery() {
   return (
-    <div aria-hidden className="delivery relative mb-8 flex h-20 items-center justify-end">
+    <div aria-hidden className="delivery relative mb-5 flex h-20 lg:mb-8 items-center justify-end">
       <div className="delivery-line absolute right-10 h-[3px] bg-sky lg:h-[5px]" />
       <div className="parcel-track absolute left-0 right-[13rem]">
         <div className="w-max rounded-lg bg-white px-3 py-2 text-sm font-bold text-ink tabular-nums shadow-[0_8px_20px_-6px_rgba(2,16,32,0.6)]">
@@ -101,14 +101,14 @@ export function StorySection() {
     <StoryProgress id="story" aria-labelledby="story-title" className="story relative">
       <RailLine className="z-10 text-sky" />
 
-      <div className="px-6 pb-10 pt-24 md:px-[8%] lg:pb-0 lg:pt-32">
+      <div className="px-6 pb-2 pt-23 md:px-[8%] lg:pb-0 lg:pt-32">
         <h1
           id="story-title"
-          className="max-w-[17ch] font-display text-[clamp(2.5rem,5.5vw,5rem)] leading-[1.05] text-balance"
+          className="max-w-[17ch] font-display text-[clamp(2.125rem,5.5vw,5rem)] leading-[1.05] text-balance"
         >
           Fuata mauzo moja ndani ya mfumo wetu.
         </h1>
-        <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-[var(--story-soft)] lg:text-xl">
+        <p className="mt-4 max-w-[48ch] text-[1.0625rem] lg:mt-6 leading-relaxed text-[var(--story-soft)] lg:text-xl">
           Haya ni mauzo ya TSh 5,300 kwenye Simamia App. Tazama kinachotokea baada ya muuzaji kubonyeza kitufe.
         </p>
       </div>
@@ -182,11 +182,11 @@ export function StorySection() {
         </Scene>
       </div>
 
-      <div className="px-6 pb-28 pt-16 md:px-[8%] lg:pb-36 lg:pt-24">
-        <h2 className="max-w-[20ch] font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-[1.08] text-balance">
+      <div className="px-6 pb-12 pt-4 md:px-[8%] lg:pb-36 lg:pt-24">
+        <h2 className="max-w-[20ch] font-display text-[clamp(1.875rem,4.5vw,4rem)] leading-[1.08] text-balance">
           Unataka mfumo kama huu kwa biashara yako?
         </h2>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className={`mt-6 lg:mt-8 ${buttonRow}`}>
           <a
             href={whatsappHref("Habari, nimeona tovuti yenu. Nahitaji mfumo kwa ajili ya biashara yangu.")}
             target="_blank"

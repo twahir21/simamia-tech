@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa6";
 import { BrandLine } from "@/components/BrandLine";
 import { Phone } from "@/components/Phone";
-import { buttonOutline, buttonPrimary } from "@/components/buttons";
+import { buttonOutline, buttonPrimary, buttonRow } from "@/components/buttons";
 import { START_PROJECT_HREF, WHATSAPP_HREF } from "@/const/contact";
 import { ZOOM_LETTER_X } from "@/const/layout";
 import { SERVICES, servicePath } from "@/const/services";
@@ -22,7 +22,7 @@ export function HeroSection() {
         />
       </div>
 
-      <div className="relative grid items-center gap-12 px-6 pt-26 lg:pt-28 lg:min-h-[max(100svh,46rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-10 md:px-[8%] lg:pb-32">
+      <div className="relative grid items-center gap-9 px-6 pt-23 lg:pt-28 lg:min-h-[max(100svh,46rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-10 md:px-[8%] lg:pb-32">
         <div>
           <h1 className="hero-in font-display text-[clamp(2.125rem,10.2vw,3.25rem)] leading-[1.1] lg:text-[clamp(2.6rem,5.6vw,5.25rem)] lg:leading-[1.06] text-balance text-ink">
             Tunajenga mifumo ya{" "}
@@ -35,7 +35,7 @@ export function HeroSection() {
             <Link href={servicePath(WEBSITES)} className={serviceLink}>tovuti</Link> na{" "}
             <Link href={servicePath(SYSTEMS)} className={serviceLink}>mifumo ya biashara</Link>, kwa Kiswahili na kwa matumizi ya kila siku.
           </p>
-          <div className="hero-in mt-7 flex lg:mt-9 flex-col gap-3 sm:flex-row" style={{ "--i": 2 } as React.CSSProperties}>
+          <div className={`hero-in mt-6 lg:mt-9 ${buttonRow}`} style={{ "--i": 2 } as React.CSSProperties}>
             <a href={START_PROJECT_HREF} className={buttonPrimary}>
               Anza mradi
             </a>

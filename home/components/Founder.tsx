@@ -7,7 +7,7 @@ import { FOUNDER } from "@/const/founder";
 
 export function FounderSection() {
   return (
-    <section id="founder" className="relative bg-mist px-6 py-16 md:px-[8%] lg:pb-48 lg:pt-32">
+    <section id="founder" className="relative bg-mist px-6 py-12 md:px-[8%] lg:pb-48 lg:pt-32">
       <div className="text-sky">
         <BrandLine d="M96 0V58C96 80 90 86 72 86H26C10 86 4 90 4 100" className="max-lg:hidden" />
       </div>
@@ -23,11 +23,11 @@ export function FounderSection() {
               {FOUNDER.role}, anajulikana pia kama {FOUNDER.alias}
             </p>
           </div>
-          <p className="mt-6 max-w-[52ch] text-[1.0625rem] max-lg:col-span-2 lg:text-lg leading-relaxed text-body">
+          <p className="mt-5 max-w-[52ch] lg:mt-6 text-[1.0625rem] max-lg:col-span-2 lg:text-lg leading-relaxed text-body">
             Nilianzisha {COMPANY_NAME} ili kujenga programu ambazo biashara za Tanzania zinaweza kuzitegemea kila
             siku. Ukitupa kazi, unazungumza moja kwa moja na mhandisi anayehusika na mfumo wako.
           </p>
-          <Link href="/founder" className={`mt-6 max-lg:col-span-2 sm:max-lg:justify-self-start lg:mt-8 ${buttonOutline}`}>
+          <Link href="/founder" className={`mt-5 max-lg:col-span-2 sm:max-lg:justify-self-start lg:mt-8 ${buttonOutline}`}>
             Mfahamu mwanzilishi
           </Link>
         </div>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa6";
 import { Mail } from "lucide-react";
 import { BrandLine } from "@/components/BrandLine";
-import { buttonGhost, buttonLight } from "@/components/buttons";
+import { buttonGhost, buttonLight, buttonRow } from "@/components/buttons";
 import { COMPANY_NAME } from "@/const/company";
 import { CONTACT_EMAIL, PHONE_DISPLAY, START_PROJECT_HREF, WHATSAPP_HREF } from "@/const/contact";
 import { FOUNDER } from "@/const/founder";
@@ -51,14 +51,14 @@ export function Footer({ contact = COMPANY_CONTACT }: { contact?: Contact }) {
           <ArrowTip className="left-[90.5%] top-[24%] max-lg:hidden" />
         </div>
 
-        <div className="relative px-6 py-16 md:px-[8%] lg:pb-52 lg:pt-32">
-          <h2 className="max-w-[14ch] font-display text-[2.25rem] leading-[1.1] lg:text-[clamp(2.5rem,6vw,5rem)] lg:leading-[1.05] text-balance">
+        <div className="relative px-6 py-12 md:px-[8%] lg:pb-52 lg:pt-32">
+          <h2 className="max-w-[14ch] font-display text-[2rem] leading-[1.1] lg:text-[clamp(2.5rem,6vw,5rem)] lg:leading-[1.05] text-balance">
             {contact.title}
           </h2>
-          <p className="mt-4 max-w-[46ch] text-[1.0625rem] lg:mt-6 lg:text-lg leading-relaxed text-white/85">
+          <p className="mt-3 max-w-[46ch] text-[1.0625rem] lg:mt-6 lg:text-lg leading-relaxed text-white/85">
             {contact.text}
           </p>
-          <div className="mt-7 flex lg:mt-9 flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className={`mt-6 lg:mt-9 ${buttonRow}`}>
             <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className={buttonLight}>
               <FaWhatsapp aria-hidden className="h-5 w-5" />
               WhatsApp {PHONE_DISPLAY}
@@ -72,9 +72,9 @@ export function Footer({ contact = COMPANY_CONTACT }: { contact?: Contact }) {
         </div>
       </section>
 
-      <div className="bg-navy-deep px-6 py-10 text-white/80 md:px-[8%]">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <p className="max-lg:order-last max-lg:border-t max-lg:border-white/15 max-lg:pt-6 max-lg:text-sm">
+      <div className="bg-navy-deep px-6 py-6 lg:py-10 text-white/80 md:px-[8%]">
+        <div className="flex flex-col gap-4 lg:flex-row lg:gap-6 lg:items-center lg:justify-between">
+          <p className="max-lg:order-last max-lg:border-t max-lg:border-white/15 max-lg:pt-4 max-lg:text-sm">
             &copy; {new Date().getFullYear()} {COMPANY_NAME}, {FOUNDER.location}
           </p>
           <ul className="grid grid-cols-2 gap-x-6 lg:flex lg:flex-wrap lg:gap-x-7 lg:gap-y-1">

@@ -35,8 +35,8 @@ export function ScrollScenes({ children, className }: { children: React.ReactNod
       for (const scene of scenes("panel")) {
         const panel = scene.firstElementChild;
         gsap.from(panel, {
-          scale: 0.86,
-          y: 90,
+          scale: wide ? 0.86 : 0.94,
+          y: wide ? 90 : 40,
           transformOrigin: "50% 0%",
           ease: "power2.out",
           scrollTrigger: { trigger: scene, start: "top bottom", end: "top 25%", scrub: true },
@@ -71,7 +71,7 @@ export function ScrollScenes({ children, className }: { children: React.ReactNod
         Array.from(scene.children).forEach((card, i) => {
           // The cell does not move, so it is safe as a trigger; its content does.
           gsap.from(card.children, {
-            y: wide && i % 2 ? 200 : 90,
+            y: !wide ? 24 : i % 2 ? 200 : 90,
             ease: "power1.out",
             scrollTrigger: { trigger: card, start: "top bottom", end: "top 35%", scrub: true },
           });

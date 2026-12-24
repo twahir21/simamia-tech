@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { RailLine } from "@/components/BrandLine";
 import { Phone } from "@/components/Phone";
-import { buttonGhost, buttonLight } from "@/components/buttons";
+import { buttonGhost, buttonLight, buttonRow } from "@/components/buttons";
 import { WHATSAPP_HREF } from "@/const/contact";
 import { PRODUCTS, type Product } from "@/const/products";
 
@@ -38,8 +38,8 @@ function ChapterText({ product, children }: { product: Product; children: React.
           <p className="mt-1 font-semibold lg:mt-4 lg:text-lg">{product.status}</p>
         </div>
       </div>
-      <p className="mt-5 max-w-[42ch] text-[1.0625rem] leading-relaxed lg:text-xl">{product.description}</p>
-      <div className="mt-6 lg:mt-8">{children}</div>
+      <p className="mt-4 max-w-[42ch] text-[1.0625rem] leading-relaxed lg:mt-5 lg:text-xl">{product.description}</p>
+      <div className="mt-5 lg:mt-8">{children}</div>
     </div>
   );
 }
@@ -70,7 +70,7 @@ interface PlannedChapterProps {
  */
 function PlannedChapter({ product, background, question, action }: PlannedChapterProps) {
   return (
-    <article className={`${chapter} chapter-planned gap-4 py-9 max-lg:bg-mist max-lg:text-ink max-lg:not-last:after:absolute max-lg:not-last:after:inset-x-6 max-lg:not-last:after:bottom-0 max-lg:not-last:after:h-px max-lg:not-last:after:bg-navy/15 md:max-lg:not-last:after:inset-x-[8%] ${background} lg:grid-cols-[1.2fr_1fr]`}>
+    <article className={`${chapter} chapter-planned gap-3 py-6 max-lg:bg-mist max-lg:text-ink max-lg:not-last:after:absolute max-lg:not-last:after:inset-x-6 max-lg:not-last:after:bottom-0 max-lg:not-last:after:h-px max-lg:not-last:after:bg-navy/15 md:max-lg:not-last:after:inset-x-[8%] ${background} lg:grid-cols-[1.2fr_1fr]`}>
       <RailLine reveal="" className="text-white/60 max-lg:hidden" />
       <div className={heading}>
         <ProductIcon product={product} />
@@ -83,8 +83,9 @@ function PlannedChapter({ product, background, question, action }: PlannedChapte
       </div>
       <div className="max-w-[42ch] text-[1.0625rem] leading-relaxed lg:text-xl">
         <p>{product.description}</p>
-        <p className="mt-2 lg:mt-4">{question}</p>
-        <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className={`mt-5 max-lg:border max-lg:border-navy/30 max-sm:w-full lg:mt-8 ${buttonLight}`}>
+        {/* Small screens: the link below asks the same thing. */}
+        <p className="mt-4 max-lg:hidden">{question}</p>
+        <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className={`mt-1 max-lg:-mb-2 max-lg:bg-transparent! max-lg:px-0! max-lg:text-simamia lg:mt-8 ${buttonLight}`}>
           <FaWhatsapp aria-hidden className="h-5 w-5" />
           {action}
         </a>
@@ -100,10 +101,10 @@ export function ProductsSection() {
         Bidhaa zetu
       </h2>
 
-      <article className={`${chapter} gap-10 bg-simamia pt-14 lg:grid-cols-[1fr_1fr]`}>
+      <article className={`${chapter} gap-7 bg-simamia pt-10 lg:grid-cols-[1fr_1fr]`}>
         <RailLine reveal="" className="text-white/60 max-lg:hidden" />
         <ChapterText product={APP}>
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className={buttonRow}>
             <Link href="/simamia-app" className={buttonLight}>
               Tazama inavyofanya kazi
               <ArrowRight aria-hidden className="h-5 w-5" />
@@ -113,7 +114,7 @@ export function ProductsSection() {
             </ProductLink>
           </div>
         </ChapterText>
-        <div className="flex items-start justify-center gap-4 max-lg:-mb-[26%] lg:gap-8">
+        <div className="flex items-start justify-center gap-4 max-lg:h-56 sm:max-lg:h-80 lg:gap-8">
           <div className="drift w-[46%] max-w-[17rem]" style={{ "--drift": "1.5rem" } as React.CSSProperties}>
             <Phone
               src="/screens/simamia-historia-2026-12.webp"
@@ -121,7 +122,7 @@ export function ProductsSection() {
               sizes="(min-width: 1024px) 272px, 45vw"
             />
           </div>
-          <div className="drift mt-16 w-[46%] max-w-[17rem]" style={{ "--drift": "3.5rem" } as React.CSSProperties}>
+          <div className="drift mt-10 w-[46%] lg:mt-16 max-w-[17rem]" style={{ "--drift": "3.5rem" } as React.CSSProperties}>
             <Phone
               src="/screens/simamia-kikapu-2026-12.webp"
               alt="Simamia App: kikapu cha mauzo"
@@ -131,7 +132,7 @@ export function ProductsSection() {
         </div>
       </article>
 
-      <article className={`${chapter} gap-9 bg-chombo py-14 lg:grid-cols-[1fr_1.25fr]`}>
+      <article className={`${chapter} gap-7 bg-chombo py-10 lg:grid-cols-[1fr_1.25fr]`}>
         <RailLine reveal="" className="text-white/60 max-lg:hidden" />
         <ChapterText product={CHOMBO}>
           <ProductLink href={CHOMBO.href!} className={`max-sm:w-full ${buttonLight}`}>Tazama Simamia Chombo</ProductLink>
@@ -145,7 +146,7 @@ export function ProductsSection() {
             sizes="(min-width: 1024px) 55vw, 100vw"
             className="h-auto w-full rounded-l-2xl shadow-[0_24px_60px_-16px_rgba(2,40,35,0.6)]"
           />
-          <figcaption className="mt-4 text-sm">Mfano wa skrini. Takwimu ni za maonyesho tu.</figcaption>
+          <figcaption className="mt-3 text-sm lg:mt-4">Mfano wa skrini. Takwimu ni za maonyesho tu.</figcaption>
         </figure>
       </article>
 

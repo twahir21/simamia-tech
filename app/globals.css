@@ -151,39 +151,21 @@ body {
 }
 
 @media (max-width: 1023.98px) {
+  /* The track of the parcel moves past the edge of the screen. */
+  .story {
+    overflow-x: clip;
+  }
+
   /* These chapters are light here, inside a section made for white outlines. */
   .chapter-planned :focus-visible {
     outline-color: var(--color-sky);
   }
-
-  /* Client work as one row to swipe. It reaches both edges of the screen. */
-  .work-row {
-    --edge: 1.5rem;
-    display: flex;
-    gap: 1.25rem;
-    margin-inline: calc(var(--edge) * -1);
-    padding: 0 var(--edge) 0.5rem;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--edge);
-    scrollbar-width: none;
-  }
-
-  .work-row > * {
-    flex: 0 0 min(80%, 22rem);
-    scroll-snap-align: start;
-  }
-
-  /* Its timeline would follow the row, not the page. */
-  .work-row .rise {
-    animation: none;
-  }
 }
 
-@media (min-width: 768px) and (max-width: 1023.98px) {
-  .work-row {
-    --edge: 8vw;
+@media (max-width: 767.98px) {
+  /* A small screenshot in a list would slide over the row above it. */
+  .work-card .rise {
+    animation: none;
   }
 }
 
@@ -235,6 +217,24 @@ body {
 /* Delivered is the resting state. */
 .parcel-track {
   transform: translateX(100%);
+}
+
+@media (max-width: 1023.98px) {
+  .scene {
+    padding-block: 2.5rem;
+  }
+
+  .scene-text {
+    margin-bottom: 1.5rem;
+  }
+
+  .stage-phone {
+    width: 13.5rem;
+  }
+
+  .stage-phone + .stage-panel {
+    margin-top: 1.5rem;
+  }
 }
 
 @media (min-width: 768px) {

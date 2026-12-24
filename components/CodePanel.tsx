@@ -39,12 +39,13 @@ interface Props {
   children?: React.ReactNode;
 }
 
+/** Small screens: the text shrinks so that a line of 44 characters fits without scrolling. */
 export function CodePanel({ excerpt, children }: Props) {
   return (
     <figure className="max-lg:-mx-3">
       <div className="overflow-hidden rounded-xl bg-code text-white shadow-[0_24px_48px_-16px_rgba(2,16,32,0.55)]">
         <p className="border-b border-white/15 px-3 py-2.5 font-mono text-xs text-white/80 sm:px-4">{excerpt.file}</p>
-        <pre className="overflow-x-auto py-3 font-mono text-[0.75rem] leading-[1.7] sm:text-[0.8125rem]">
+        <pre className="overflow-x-auto py-3 font-mono text-[min(0.75rem,(100vw-3.25rem)/26.6)] leading-[1.7] sm:text-[0.8125rem]">
           <code className="block w-max min-w-full">
             {excerpt.lines.map((line, i) => (
               <span
