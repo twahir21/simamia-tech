@@ -3,7 +3,10 @@
 import { useEffect, useRef } from "react";
 import { ArrowUp } from "lucide-react";
 
-/** Shows how much of the page has been read, and goes back to the top. */
+/**
+ * Shows how much of the page has been read, and goes back to the top. Below the
+ * lg breakpoint it only shows while scrolling up, so it does not cover the text.
+ */
 export function BackToTop({ onClick }: { onClick: () => void }) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const ringRef = useRef<SVGCircleElement>(null);
@@ -11,13 +14,23 @@ export function BackToTop({ onClick }: { onClick: () => void }) {
 
   useEffect(() => {
     // Written straight to the DOM: a render on every scroll frame is wasteful.
+    const large = window.matchMedia("(min-width: 1024px)");
+    let lastY = window.scrollY;
+    let goingUp = false;
     const update = () => {
       if (!buttonRef.current || !ringRef.current || !percentRef.current) return;
       const length = document.documentElement.scrollHeight - window.innerHeight;
       const progress = length > 0 ? Math.min(1, Math.max(0, window.scrollY / length)) : 0;
       ringRef.current.style.strokeDashoffset = String(1 - progress);
       percentRef.current.textContent = `${Math.round(progress * 100)}%`;
-      buttonRef.current.dataset.shown = String(window.scrollY > window.innerHeight * 0.3);
+      // A few pixels of tolerance: a finger at rest is never perfectly still.
+      if (Math.abs(window.scrollY - lastY) > 6) {
+        goingUp = window.scrollY < lastY;
+        lastY = window.scrollY;
+      }
+      buttonRef.current.dataset.shown = String(
+        window.scrollY > window.innerHeight * 0.3 && (large.matches || goingUp),
+      );
     };
     update();
     window.addEventListener("scroll", update, { passive: true });

@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { LETTERS_GONE } from "@/const/layout";
+import { LETTERS_GONE, PINNED_SCROLL } from "@/const/layout";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -34,6 +34,7 @@ function measureInk(letter: HTMLElement) {
   return width > 0 && height > 0 ? { width, height } : null;
 }
 
+/** Large screens only: see PINNED_SCROLL. */
 export function ZoomSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const wordRef = useRef<HTMLDivElement>(null);
@@ -47,7 +48,7 @@ export function ZoomSection() {
     if (!section || !word || !letter) return;
 
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add(PINNED_SCROLL, () => {
       // offset* values ignore transforms, so they stay right while scrubbing.
       const centre = () => ({
         x: letter.offsetLeft + letter.offsetWidth / 2,
@@ -120,7 +121,7 @@ export function ZoomSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="jina" className="relative flex h-svh items-center justify-center overflow-hidden bg-mist">
+    <section ref={sectionRef} id="jina" className="relative flex h-svh items-center justify-center overflow-hidden bg-mist max-lg:hidden">
       <div
         ref={wordRef}
         aria-hidden
@@ -130,13 +131,13 @@ export function ZoomSection() {
         <span ref={letterRef} className="relative inline-block">
           I
           {/* The page's line, coming down from the hero into the letter. */}
-          <span className="absolute bottom-[80%] left-1/2 h-svh w-[3px] -translate-x-1/2 bg-sky lg:w-[5px]" />
+          <span className="absolute bottom-[80%] left-1/2 h-svh w-[5px] -translate-x-1/2 bg-sky" />
         </span>
         MAMIA
       </div>
       <p
         ref={noteRef}
-        className="absolute inset-x-6 top-[calc(50%+11vw)] text-center text-lg text-body lg:text-2xl"
+        className="absolute inset-x-6 top-[calc(50%+11vw)] text-center text-2xl text-body"
       >
         Ndilo jina letu, na ndiyo kazi yetu.
       </p>

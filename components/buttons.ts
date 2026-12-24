@@ -1,5 +1,5 @@
 const base =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 py-3 text-base font-semibold transition-colors";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 py-3 text-base max-[359px]:px-3 font-semibold transition-colors";
 
 export const buttonPrimary = `${base} bg-navy text-white hover:bg-navy-deep`;
 export const buttonOutline = `${base} border border-navy/30 bg-white text-navy hover:border-navy`;

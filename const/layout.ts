@@ -10,3 +10,9 @@ export const ZOOM_LETTER_X = 27.5;
  * letters have faded out completely. The name only appears after this.
  */
 export const LETTERS_GONE = 0.4;
+
+/**
+ * When the pinned scroll scenes (falling code, zoom into the name) run. Below
+ * the lg breakpoint the page scrolls normally.
+ */
+export const PINNED_SCROLL = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";

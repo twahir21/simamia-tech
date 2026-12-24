@@ -10,6 +10,9 @@ import { PRODUCTS, type Product } from "@/const/products";
 
 const [APP, CHOMBO, NYUMBA, SKULI, VIKOBA] = PRODUCTS;
 
+/** Small screens: the icon stands beside the name and status. Large: above them. */
+const heading = "max-lg:flex max-lg:items-center max-lg:gap-4";
+
 /** The white ring keeps an icon visible on a background of its own colour. */
 function ProductIcon({ product }: { product: Product }) {
   return (
@@ -18,7 +21,7 @@ function ProductIcon({ product }: { product: Product }) {
       alt=""
       width={96}
       height={96}
-      className="mb-6 h-20 w-20 rounded-[22%] ring-2 ring-white/80 lg:h-24 lg:w-24"
+      className="h-14 w-14 shrink-0 rounded-[22%] ring-2 ring-white/80 lg:mb-6 lg:h-24 lg:w-24"
     />
   );
 }
@@ -26,11 +29,17 @@ function ProductIcon({ product }: { product: Product }) {
 function ChapterText({ product, children }: { product: Product; children: React.ReactNode }) {
   return (
     <div>
-      <ProductIcon product={product} />
-      <h3 className="font-display text-[clamp(2.5rem,5.5vw,5rem)] leading-[1.04]">{product.name}</h3>
-      <p className="mt-4 text-lg font-semibold">{product.status}</p>
-      <p className="mt-5 max-w-[42ch] text-lg leading-relaxed lg:text-xl">{product.description}</p>
-      <div className="mt-8">{children}</div>
+      <div className={heading}>
+        <ProductIcon product={product} />
+        <div>
+          <h3 className="font-display text-[1.75rem] leading-[1.1] lg:text-[clamp(2.5rem,5.5vw,5rem)] lg:leading-[1.04]">
+            {product.name}
+          </h3>
+          <p className="mt-1 font-semibold lg:mt-4 lg:text-lg">{product.status}</p>
+        </div>
+      </div>
+      <p className="mt-5 max-w-[42ch] text-[1.0625rem] leading-relaxed lg:text-xl">{product.description}</p>
+      <div className="mt-6 lg:mt-8">{children}</div>
     </div>
   );
 }
@@ -45,7 +54,7 @@ function ProductLink({ href, className = buttonLight, children }: { href: string
 }
 
 const chapter =
-  "chapter relative grid items-center gap-12 overflow-hidden px-6 py-24 lg:h-svh lg:min-h-[42rem] lg:gap-16 md:px-[8%] lg:pb-12 lg:pt-24";
+  "chapter relative grid items-center overflow-hidden px-6 md:px-[8%] lg:h-svh lg:min-h-[42rem] lg:gap-16 lg:pb-12 lg:pt-24";
 
 interface PlannedChapterProps {
   product: Product;
@@ -54,20 +63,28 @@ interface PlannedChapterProps {
   action: string;
 }
 
-/** A product with nothing to show yet: it asks future customers to talk to us. */
+/**
+ * A product with nothing to show yet: it asks future customers to talk to us.
+ * Small screens show these as a plain light list, so that the two products with
+ * something to show stand out.
+ */
 function PlannedChapter({ product, background, question, action }: PlannedChapterProps) {
   return (
-    <article className={`${chapter} ${background} lg:grid-cols-[1.2fr_1fr]`}>
-      <RailLine reveal="" className="text-white/60" />
-      <div>
+    <article className={`${chapter} chapter-planned gap-4 py-9 max-lg:bg-mist max-lg:text-ink max-lg:not-last:after:absolute max-lg:not-last:after:inset-x-6 max-lg:not-last:after:bottom-0 max-lg:not-last:after:h-px max-lg:not-last:after:bg-navy/15 md:max-lg:not-last:after:inset-x-[8%] ${background} lg:grid-cols-[1.2fr_1fr]`}>
+      <RailLine reveal="" className="text-white/60 max-lg:hidden" />
+      <div className={heading}>
         <ProductIcon product={product} />
-        <h3 className="font-display text-[clamp(2.5rem,7.5vw,7rem)] leading-[1.02]">{product.name}</h3>
-        <p className="mt-4 text-lg font-semibold">{product.status}</p>
+        <div>
+          <h3 className="font-display text-2xl leading-[1.1] lg:text-[clamp(2.5rem,7.5vw,7rem)] lg:leading-[1.02]">
+            {product.name}
+          </h3>
+          <p className="mt-1 font-semibold max-lg:text-body lg:mt-4 lg:text-lg">{product.status}</p>
+        </div>
       </div>
-      <div className="max-w-[42ch] text-lg leading-relaxed lg:text-xl">
+      <div className="max-w-[42ch] text-[1.0625rem] leading-relaxed lg:text-xl">
         <p>{product.description}</p>
-        <p className="mt-4">{question}</p>
-        <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className={`mt-8 ${buttonLight}`}>
+        <p className="mt-2 lg:mt-4">{question}</p>
+        <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className={`mt-5 max-lg:border max-lg:border-navy/30 max-sm:w-full lg:mt-8 ${buttonLight}`}>
           <FaWhatsapp aria-hidden className="h-5 w-5" />
           {action}
         </a>
@@ -78,13 +95,13 @@ function PlannedChapter({ product, background, question, action }: PlannedChapte
 
 export function ProductsSection() {
   return (
-    <section id="products" aria-labelledby="products-title" className="on-colour relative scroll-mt-0! text-white">
+    <section id="products" aria-labelledby="products-title" className="on-colour relative text-white lg:scroll-mt-0!">
       <h2 id="products-title" className="sr-only">
         Bidhaa zetu
       </h2>
 
-      <article className={`${chapter} bg-simamia lg:grid-cols-[1fr_1fr]`}>
-        <RailLine reveal="" className="text-white/60" />
+      <article className={`${chapter} gap-10 bg-simamia pt-14 lg:grid-cols-[1fr_1fr]`}>
+        <RailLine reveal="" className="text-white/60 max-lg:hidden" />
         <ChapterText product={APP}>
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/simamia-app" className={buttonLight}>
@@ -96,7 +113,7 @@ export function ProductsSection() {
             </ProductLink>
           </div>
         </ChapterText>
-        <div className="flex items-start justify-center gap-4 lg:gap-8">
+        <div className="flex items-start justify-center gap-4 max-lg:-mb-[26%] lg:gap-8">
           <div className="drift w-[46%] max-w-[17rem]" style={{ "--drift": "1.5rem" } as React.CSSProperties}>
             <Phone
               src="/screens/simamia-historia-2026-12.webp"
@@ -114,10 +131,10 @@ export function ProductsSection() {
         </div>
       </article>
 
-      <article className={`${chapter} bg-chombo lg:grid-cols-[1fr_1.25fr]`}>
-        <RailLine reveal="" className="text-white/60" />
+      <article className={`${chapter} gap-9 bg-chombo py-14 lg:grid-cols-[1fr_1.25fr]`}>
+        <RailLine reveal="" className="text-white/60 max-lg:hidden" />
         <ChapterText product={CHOMBO}>
-          <ProductLink href={CHOMBO.href!}>Tazama Simamia Chombo</ProductLink>
+          <ProductLink href={CHOMBO.href!} className={`max-sm:w-full ${buttonLight}`}>Tazama Simamia Chombo</ProductLink>
         </ChapterText>
         <figure className="-mr-6 md:-mr-[calc(8vw+2rem)]">
           <Image
@@ -134,19 +151,19 @@ export function ProductsSection() {
 
       <PlannedChapter
         product={NYUMBA}
-        background="bg-nyumba"
+        background="lg:bg-nyumba"
         question="Una wapangaji? Tuambie unavyofuatilia kodi kwa sasa."
         action="Tuambie kuhusu nyumba zako"
       />
       <PlannedChapter
         product={SKULI}
-        background="bg-skuli"
+        background="lg:bg-skuli"
         question="Unaendesha shule? Tuambie kinachokusumbua zaidi sasa hivi, kabla hatujaanza kujenga."
         action="Tuambie mahitaji ya shule yako"
       />
       <PlannedChapter
         product={VIKOBA}
-        background="bg-vikoba"
+        background="lg:bg-vikoba"
         question="Uko kwenye kikoba? Tuambie mnavyotunza daftari lenu na wapi makosa hutokea."
         action="Tuambie kuhusu kikoba chako"
       />

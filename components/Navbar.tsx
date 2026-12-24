@@ -4,8 +4,9 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
 import { COMPANY_NAME } from "@/const/company";
-import { START_PROJECT_HREF } from "@/const/contact";
+import { START_PROJECT_HREF, WHATSAPP_HREF } from "@/const/contact";
 
 const NAV_LINKS = [
   { label: "Bidhaa zetu", href: "/#products" },
@@ -47,17 +48,28 @@ export function Navbar() {
           </a>
         </nav>
 
-        <button
-          ref={menuButtonRef}
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-          aria-label={isOpen ? "Funga menyu" : "Fungua menyu"}
-          className="-mr-3 flex h-12 w-12 items-center justify-center text-navy lg:hidden"
-        >
-          {isOpen ? <X aria-hidden /> : <Menu aria-hidden />}
-        </button>
+        <div className="-mr-3 flex items-center lg:hidden">
+          <a
+            href={WHATSAPP_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Tuandikie WhatsApp"
+            className="flex h-12 w-12 items-center justify-center text-navy max-[359px]:hidden"
+          >
+            <FaWhatsapp aria-hidden className="h-6 w-6" />
+          </a>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            aria-label={isOpen ? "Funga menyu" : "Fungua menyu"}
+            className="flex h-12 w-12 items-center justify-center text-navy"
+          >
+            {isOpen ? <X aria-hidden /> : <Menu aria-hidden />}
+          </button>
+        </div>
       </div>
 
       {isOpen && (

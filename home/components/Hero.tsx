@@ -20,27 +20,22 @@ export function HeroSection() {
           reveal="hero-line"
           className="max-lg:hidden"
         />
-        <BrandLine
-          d={`M100 60C70 60 ${ZOOM_LETTER_X} 74 ${ZOOM_LETTER_X} 100`}
-          reveal="hero-line"
-          className="lg:hidden"
-        />
       </div>
 
-      <div className="relative grid items-center gap-14 px-6 pb-24 pt-28 lg:min-h-[max(100svh,46rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-10 md:px-[8%] lg:pb-32">
+      <div className="relative grid items-center gap-12 px-6 pt-26 lg:pt-28 lg:min-h-[max(100svh,46rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-10 md:px-[8%] lg:pb-32">
         <div>
-          <h1 className="hero-in font-display text-[clamp(2.6rem,5.6vw,5.25rem)] leading-[1.06] text-balance text-ink">
+          <h1 className="hero-in font-display text-[clamp(2.125rem,10.2vw,3.25rem)] leading-[1.1] lg:text-[clamp(2.6rem,5.6vw,5.25rem)] lg:leading-[1.06] text-balance text-ink">
             Tunajenga mifumo ya{" "}
             <span className="bg-gradient-to-r from-simamia to-chombo bg-clip-text text-transparent">
               biashara za Tanzania.
             </span>
           </h1>
-          <p className="hero-in mt-6 max-w-[44ch] text-lg leading-relaxed text-body lg:text-xl" style={{ "--i": 1 } as React.CSSProperties}>
+          <p className="hero-in mt-5 max-w-[44ch] text-[1.0625rem] lg:mt-6 leading-relaxed text-body lg:text-xl" style={{ "--i": 1 } as React.CSSProperties}>
             <Link href={servicePath(APPS)} className={serviceLink}>Programu za simu</Link>,{" "}
             <Link href={servicePath(WEBSITES)} className={serviceLink}>tovuti</Link> na{" "}
             <Link href={servicePath(SYSTEMS)} className={serviceLink}>mifumo ya biashara</Link>, kwa Kiswahili na kwa matumizi ya kila siku.
           </p>
-          <div className="hero-in mt-9 flex flex-col gap-3 sm:flex-row" style={{ "--i": 2 } as React.CSSProperties}>
+          <div className="hero-in mt-7 flex lg:mt-9 flex-col gap-3 sm:flex-row" style={{ "--i": 2 } as React.CSSProperties}>
             <a href={START_PROJECT_HREF} className={buttonPrimary}>
               Anza mradi
             </a>

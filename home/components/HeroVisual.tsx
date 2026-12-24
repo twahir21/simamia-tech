@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TOKEN_CLASS, tokenize, type TokenKind } from "@/components/CodePanel";
-import { LETTERS_GONE } from "@/const/layout";
+import { LETTERS_GONE, PINNED_SCROLL } from "@/const/layout";
 import { SAVE_BUTTON, SAVE_LOCALLY } from "@/const/story";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -52,7 +52,8 @@ function CodeLine({ line }: { line: string }) {
 /**
  * The hero screenshots. On scroll they turn into the code behind them, and its
  * letters fall into the next section (`#jina`), which fades them out before it
- * shows the name. With reduced motion only the screenshots are shown.
+ * shows the name. With reduced motion and below the lg breakpoint only the
+ * screenshots are shown: on a phone the pinned scroll hides the content.
  */
 export function HeroVisual({ children }: { children: React.ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -68,17 +69,14 @@ export function HeroVisual({ children }: { children: React.ReactNode }) {
     if (!root || !images || !panel || !hero || !landing) return;
 
     const mm = gsap.matchMedia();
-    // The second query re-runs the setup when the shorter mobile excerpt swaps in.
-    mm.add({ motion: "(prefers-reduced-motion: no-preference)", wide: "(min-width: 640px)" }, (context) => {
-      if (!context.conditions?.motion) return;
-
+    mm.add(PINNED_SCROLL, () => {
       gsap.set(panel, { visibility: "visible" });
 
       // One edge moves down: screenshot below it, code above it.
       const pin = gsap
         .timeline({
           scrollTrigger: {
-            // The end of the hero, so that on phones the screenshots are in view.
+            // The end of the hero, so that on short screens the screenshots are in view.
             start: () => Math.max(0, hero.offsetHeight - window.innerHeight),
             end: () => `+=${window.innerHeight * 0.9}`,
             trigger: hero,
@@ -232,24 +230,22 @@ export function HeroVisual({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div ref={rootRef} className="relative mx-auto w-full max-w-[30rem]">
+    <div ref={rootRef} className="relative mx-auto w-full max-w-[30rem] max-lg:-mb-[34%]">
       <div ref={imagesRef} className="flex items-start justify-center">
         {children}
       </div>
-      <div ref={panelRef} aria-hidden className="invisible absolute inset-0 flex items-center">
+      <div ref={panelRef} aria-hidden className="invisible absolute inset-0 flex items-center max-lg:hidden">
         <div className="w-full overflow-hidden rounded-xl bg-code text-white shadow-[0_24px_48px_-16px_rgba(2,16,32,0.55)]">
           <p className="border-b border-white/15 px-4 py-2.5 font-mono text-xs text-white/80">{SAVE_BUTTON.file}</p>
-          <pre className="px-4 py-4 font-mono text-[0.6875rem] leading-[1.7] sm:text-[0.8125rem]">
+          <pre className="px-4 py-4 font-mono text-[0.8125rem] leading-[1.7]">
             <code>
               {SAVE_BUTTON.lines.map((line, i) => (
                 <CodeLine key={i} line={line} />
               ))}
-              <span className="max-sm:hidden">
-                {"\n"}
-                {SAVE_LOCALLY.lines.map((line, i) => (
-                  <CodeLine key={i} line={line} />
-                ))}
-              </span>
+              {"\n"}
+              {SAVE_LOCALLY.lines.map((line, i) => (
+                <CodeLine key={i} line={line} />
+              ))}
             </code>
           </pre>
         </div>

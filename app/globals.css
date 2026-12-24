@@ -80,12 +80,6 @@ body {
       animation-range: cover 40vh cover calc(100% - 60vh);
     }
 
-    .line-end {
-      animation: draw-down linear both;
-      animation-timeline: view();
-      animation-range: entry 20% entry 100%;
-    }
-
     .line-right {
       animation: draw-right linear both;
       animation-timeline: view();
@@ -153,6 +147,43 @@ body {
   .chapter {
     position: sticky;
     top: 0;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  /* These chapters are light here, inside a section made for white outlines. */
+  .chapter-planned :focus-visible {
+    outline-color: var(--color-sky);
+  }
+
+  /* Client work as one row to swipe. It reaches both edges of the screen. */
+  .work-row {
+    --edge: 1.5rem;
+    display: flex;
+    gap: 1.25rem;
+    margin-inline: calc(var(--edge) * -1);
+    padding: 0 var(--edge) 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+  }
+
+  .work-row > * {
+    flex: 0 0 min(80%, 22rem);
+    scroll-snap-align: start;
+  }
+
+  /* Its timeline would follow the row, not the page. */
+  .work-row .rise {
+    animation: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .work-row {
+    --edge: 8vw;
   }
 }
 
