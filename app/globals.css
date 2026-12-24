@@ -1,0 +1,368 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sn-pro), system-ui, sans-serif;
+  --font-display: var(--font-righteous), var(--font-sn-pro), sans-serif;
+}
+
+/* Brand colours come from simamia.co.tz and its logo. */
+@theme {
+  --color-navy: #014888;
+  --color-navy-deep: #06213d;
+  --color-sky: #0084d1;
+  --color-simamia: #0069a8;
+  --color-chombo: #087d6d;
+  --color-skuli: #55288f;
+  --color-vikoba: #8e1b54;
+  --color-nyumba: #3b5d0c;
+  --color-ink: #0f172b;
+  --color-body: #45556c;
+  --color-mist: #f0f7fc;
+  --color-code: #0b3157;
+  --color-code-keyword: #8fd0fa;
+  --color-code-string: #93e2cb;
+  --color-code-number: #f7cd88;
+}
+
+html,
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-navy);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sky);
+  outline-offset: 3px;
+}
+
+.on-colour :focus-visible {
+  outline-color: #ffffff;
+}
+
+[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* Everything below only adds motion. Without support, or with reduced motion,
+   the content stays in its final, visible state. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  .hero-line {
+    animation: draw-down 1.8s 0.3s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+  }
+
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* The tip of the line stays about 60% of the way down the screen. */
+    .line-down {
+      animation: draw-down linear both;
+      animation-timeline: view();
+      animation-range: cover 40vh cover calc(100% - 60vh);
+    }
+
+    .line-end {
+      animation: draw-down linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 100%;
+    }
+
+    .line-right {
+      animation: draw-right linear both;
+      animation-timeline: view();
+      animation-range: entry 35% entry 100%;
+    }
+
+    .line-tip {
+      animation: tip linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes hero-in {
+  from {
+    /* No fade: hidden text would delay the largest contentful paint. */
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(3rem);
+    opacity: 0.15;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(var(--drift, 2rem));
+  }
+  to {
+    transform: translateY(calc(var(--drift, 2rem) * -1));
+  }
+}
+
+@keyframes draw-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes draw-right {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes tip {
+  0%,
+  85% {
+    opacity: 0;
+  }
+}
+
+/* Product chapters stack over each other on large screens only. */
+@media (min-width: 1024px) and (min-height: 680px) {
+  .chapter {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* The story: one sale, six scenes. Without JavaScript, with reduced motion and
+   on small screens the scenes are stacked in reading order. */
+.story {
+  --story-soft: var(--color-body);
+  --story-accent: var(--color-simamia);
+  background: var(--color-mist);
+}
+
+.scene {
+  padding: 4rem 1.5rem;
+}
+
+.scene-dark {
+  --story-soft: #c3d6e8;
+  --story-accent: #7cc7f7;
+  background: var(--color-navy-deep);
+  color: #ffffff;
+}
+
+.scene-text {
+  margin-bottom: 2.25rem;
+}
+
+.stage-phone {
+  width: 15.5rem;
+  margin-inline: auto;
+}
+
+.stage-panel,
+.stage-wide {
+  max-width: 40rem;
+}
+
+.stage-phone + .stage-panel {
+  margin-top: 2rem;
+}
+
+.press {
+  box-shadow: 0 0 0 4px var(--color-sky);
+}
+
+.delivery-line {
+  left: 0;
+}
+
+/* Delivered is the resting state. */
+.parcel-track {
+  transform: translateX(100%);
+}
+
+@media (min-width: 768px) {
+  .scene {
+    padding-inline: 8%;
+  }
+
+  .stage-phone {
+    margin-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .parcel-track {
+      animation: deliver linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 60%;
+    }
+  }
+}
+
+@keyframes deliver {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 680px) {
+  .story {
+    --story-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --phone: min(18rem, calc((100svh - 8rem) * 0.52));
+    transition:
+      background-color 0.6s ease,
+      color 0.6s ease;
+  }
+
+  .story:is([data-active="2"], [data-active="3"], [data-active="4"]) {
+    --story-soft: #c3d6e8;
+    --story-accent: #7cc7f7;
+    background: var(--color-navy-deep);
+    color: #ffffff;
+  }
+
+  .scenes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+    grid-template-rows: repeat(6, 72svh);
+    column-gap: 4rem;
+    padding-inline: 8%;
+  }
+
+  .scene {
+    display: contents;
+  }
+
+  /* The whole section changes colour here, not the single scene. */
+  .scene-dark {
+    --story-soft: inherit;
+    --story-accent: inherit;
+    color: inherit;
+  }
+
+  .scene-text {
+    grid-column: 1;
+    grid-row: var(--n);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+  }
+
+  .scene-visual {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    position: sticky;
+    top: 4rem;
+    height: calc(100svh - 4rem);
+    pointer-events: none;
+  }
+
+  .stage-phone,
+  .stage-panel,
+  .stage-wide {
+    position: absolute;
+    top: 50%;
+    opacity: 0;
+    transition:
+      opacity 0.45s ease,
+      transform 0.9s var(--story-ease);
+  }
+
+  .stage-phone {
+    left: 50%;
+    width: var(--phone);
+    margin: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  .stage-phone + .stage-panel {
+    margin: 0;
+  }
+
+  .stage-panel {
+    left: calc(var(--phone) * 0.86 + 1.5rem);
+    right: 0;
+    transform: translate(3rem, -50%);
+  }
+
+  .stage-wide {
+    left: 0;
+    right: 0;
+    max-width: none;
+    transform: translateY(-50%) scale(0.92);
+  }
+
+  /* The cart phone stays while the work behind its button is shown. */
+  .story:is([data-active="1"], [data-active="2"], [data-active="3"], [data-active="4"]) [data-visual="1"] .stage-phone,
+  .story[data-active="5"] [data-visual="5"] > *,
+  .story[data-active="2"] [data-visual="2"] > *,
+  .story[data-active="3"] [data-visual="3"] > *,
+  .story[data-active="4"] [data-visual="4"] > *,
+  .story[data-active="6"] [data-visual="6"] > * {
+    opacity: 1;
+  }
+
+  .story:not([data-active="1"]) .stage-phone,
+  [data-visual="5"] .stage-phone {
+    left: 0;
+    transform: translate(0, -50%) scale(0.86);
+    transform-origin: left center;
+  }
+
+  .story[data-active="2"] [data-visual="2"] .stage-panel,
+  .story[data-active="3"] [data-visual="3"] .stage-panel,
+  .story[data-active="4"] [data-visual="4"] .stage-panel,
+  .story[data-active="5"] [data-visual="5"] .stage-panel {
+    transform: translate(0, -50%);
+  }
+
+  .story[data-active="6"] .stage-wide {
+    transform: translateY(-50%);
+  }
+
+  /* From the edge of the phone to the server. */
+  .delivery-line {
+    left: -1.5rem;
+  }
+
+  .parcel-track {
+    animation: none;
+    transform: translateX(-4rem);
+  }
+
+  .story[data-active="4"] .parcel-track {
+    transform: translateX(100%);
+    transition: transform 1.6s 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
