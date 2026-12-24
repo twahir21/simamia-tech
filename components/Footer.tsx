@@ -21,7 +21,23 @@ function ArrowTip({ className }: { className: string }) {
   );
 }
 
-export function Footer() {
+interface Contact {
+  title: string;
+  text: string;
+  email: string;
+  emailHref: string;
+  /** More buttons, after WhatsApp and email. */
+  children?: React.ReactNode;
+}
+
+const COMPANY_CONTACT: Contact = {
+  title: "Tuambie unataka kujenga nini.",
+  text: "Andika kwa WhatsApp au barua pepe. Utazungumza moja kwa moja na mhandisi atakayejenga mfumo wako.",
+  email: CONTACT_EMAIL,
+  emailHref: START_PROJECT_HREF,
+};
+
+export function Footer({ contact = COMPANY_CONTACT }: { contact?: Contact }) {
   return (
     <footer className="on-colour bg-navy text-white">
       <section id="contact" className="relative overflow-hidden">
@@ -42,20 +58,21 @@ export function Footer() {
 
         <div className="relative px-6 pb-56 pt-24 md:px-[8%] lg:pb-52 lg:pt-32">
           <h2 className="max-w-[14ch] font-display text-[clamp(2.5rem,6vw,5rem)] leading-[1.05] text-balance">
-            Tuambie unataka kujenga nini.
+            {contact.title}
           </h2>
           <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-white/85">
-            Andika kwa WhatsApp au barua pepe. Utazungumza moja kwa moja na mhandisi atakayejenga mfumo wako.
+            {contact.text}
           </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className={buttonLight}>
               <FaWhatsapp aria-hidden className="h-5 w-5" />
               WhatsApp {PHONE_DISPLAY}
             </a>
-            <a href={START_PROJECT_HREF} className={buttonGhost}>
+            <a href={contact.emailHref} className={buttonGhost}>
               <Mail aria-hidden className="h-5 w-5" />
-              {CONTACT_EMAIL}
+              {contact.email}
             </a>
+            {contact.children}
           </div>
         </div>
       </section>

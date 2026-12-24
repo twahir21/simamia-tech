@@ -23,6 +23,31 @@ function Screenshot({ work, sizes }: { work: Work; sizes: string }) {
   );
 }
 
+export function WorkCard({ work, sizes, className = "" }: { work: Work; sizes: string; className?: string }) {
+  return (
+    <article className={`group relative ${className}`}>
+      <Screenshot work={work} sizes={sizes} />
+      <h3 className="mt-6 text-2xl font-bold text-ink">
+        {/* The link covers the whole article. */}
+        <a
+          href={work.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline-offset-4 after:absolute after:inset-0 group-hover:text-simamia group-hover:underline"
+        >
+          {work.name.split(" ").slice(0, -1).join(" ")}{" "}
+          {/* Keeps the arrow on the same line as the last word. */}
+          <span className="whitespace-nowrap">
+            {work.name.split(" ").at(-1)}
+            <ArrowUpRight aria-hidden className="ml-1.5 inline h-5 w-5 text-simamia" />
+          </span>
+        </a>
+      </h3>
+      <p className="mt-2 max-w-[42ch] text-lg leading-relaxed text-body">{work.description}</p>
+    </article>
+  );
+}
+
 export function ClientsSection() {
   return (
     <section id="clients" className="relative bg-white px-6 py-24 md:px-[8%] lg:pb-52 lg:pt-36">
@@ -53,29 +78,12 @@ export function ClientsSection() {
         {/* Large screens: a row of two, then a row of three. */}
         <div className="mt-16 grid gap-x-8 gap-y-14 lg:mt-24 lg:grid-cols-6 lg:gap-x-10 lg:gap-y-20">
           {OTHERS.map((work, i) => (
-            <article key={work.name} className={`group relative ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}>
-              <Screenshot
-                work={work}
-                sizes={i < 2 ? "(min-width: 1024px) 41vw, 100vw" : "(min-width: 1024px) 27vw, 100vw"}
-              />
-              <h3 className="mt-6 text-2xl font-bold text-ink">
-                {/* The link covers the whole article. */}
-                <a
-                  href={work.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline-offset-4 after:absolute after:inset-0 group-hover:text-simamia group-hover:underline"
-                >
-                  {work.name.split(" ").slice(0, -1).join(" ")}{" "}
-                  {/* Keeps the arrow on the same line as the last word. */}
-                  <span className="whitespace-nowrap">
-                    {work.name.split(" ").at(-1)}
-                    <ArrowUpRight aria-hidden className="ml-1.5 inline h-5 w-5 text-simamia" />
-                  </span>
-                </a>
-              </h3>
-              <p className="mt-2 max-w-[42ch] text-lg leading-relaxed text-body">{work.description}</p>
-            </article>
+            <WorkCard
+              key={work.name}
+              work={work}
+              sizes={i < 2 ? "(min-width: 1024px) 41vw, 100vw" : "(min-width: 1024px) 27vw, 100vw"}
+              className={i < 2 ? "lg:col-span-3" : "lg:col-span-2"}
+            />
           ))}
         </div>
       </div>

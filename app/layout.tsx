@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Righteous, SN_Pro } from "next/font/google";
+import { Righteous } from "next/font/google";
+import localFont from "next/font/local";
 import { COMPANY_NAME, SITE_URL } from "@/const/company";
 import "./globals.css";
 
@@ -9,9 +10,12 @@ const righteous = Righteous({
   weight: "400",
 });
 
-const snPro = SN_Pro({
+// From a file, not next/font/google: Next has no size data for SN Pro there and
+// warns on every render. For a file it measures the font itself.
+const snPro = localFont({
+  src: "./fonts/sn-pro-latin-wght-normal.woff2",
+  weight: "200 900",
   variable: "--font-sn-pro",
-  subsets: ["latin"],
 });
 
 /** Shared by all pages. Titles, canonical links and previews are set per page. */

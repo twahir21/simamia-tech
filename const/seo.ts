@@ -73,6 +73,7 @@ export const FOUNDER_JSON_LD = {
     url: `${SITE_URL}/founder`,
     image: `${SITE_URL}${FOUNDER.photo}`,
     email: FOUNDER.email,
+    telephone: FOUNDER.phoneDisplay,
     address: ADDRESS,
     worksFor: { "@type": "Organization", "@id": COMPANY_ID, name: COMPANY_NAME, url: `${SITE_URL}/` },
     knowsAbout: FOUNDER_SKILLS.slice(0, 2).flatMap((s) => s.items),
