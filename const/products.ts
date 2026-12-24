@@ -25,6 +25,13 @@ export const PRODUCTS: Product[] = [
     href: "https://chombo.simamia.co.tz",
   },
   {
+    name: "Simamia Nyumba",
+    logo: "/logos/nyumba.svg",
+    description:
+      "Kwa wenye nyumba, vyumba na fremu za kupangisha. Itakuonyesha nani amelipa kodi, nani amechelewa na mkataba upi unakaribia kuisha.",
+    status: "Ipo kwenye mipango",
+  },
+  {
     name: "Simamia Skuli",
     logo: "/logos/skuli.svg",
     description: "Mfumo wa usimamizi wa shule za Tanzania.",
@@ -34,14 +41,7 @@ export const PRODUCTS: Product[] = [
     name: "Simamia Vikoba",
     logo: "/logos/vikoba.svg",
     description:
-      "Kwa vikoba vya mtaani vinavyotumia daftari. Itatunza hisa, mikopo, faini na mgao, na kila mwanachama ataona rekodi zake.",
-    status: "Ipo kwenye mipango",
-  },
-  {
-    name: "Simamia Nyumba",
-    logo: "/logos/nyumba.svg",
-    description:
-      "Kwa wenye nyumba, vyumba na fremu za kupangisha. Itakuonyesha nani amelipa kodi, nani amechelewa na mkataba upi unakaribia kuisha.",
+      "Kwa vikoba vya mtaani vinavyotumia daftari. Itatunza rekodi za hisa, mikopo, faini na mgao, na kila mwanachama ataona zake. Pesa zinabaki kwenye kikundi.",
     status: "Ipo kwenye mipango",
   },
 ];

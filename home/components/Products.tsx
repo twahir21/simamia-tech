@@ -8,7 +8,7 @@ import { buttonGhost, buttonLight } from "@/components/buttons";
 import { WHATSAPP_HREF } from "@/const/contact";
 import { PRODUCTS, type Product } from "@/const/products";
 
-const [APP, CHOMBO, SKULI, VIKOBA, NYUMBA] = PRODUCTS;
+const [APP, CHOMBO, NYUMBA, SKULI, VIKOBA] = PRODUCTS;
 
 /** The white ring keeps an icon visible on a background of its own colour. */
 function ProductIcon({ product }: { product: Product }) {
@@ -133,6 +133,12 @@ export function ProductsSection() {
       </article>
 
       <PlannedChapter
+        product={NYUMBA}
+        background="bg-nyumba"
+        question="Una wapangaji? Tuambie unavyofuatilia kodi kwa sasa."
+        action="Tuambie kuhusu nyumba zako"
+      />
+      <PlannedChapter
         product={SKULI}
         background="bg-skuli"
         question="Unaendesha shule? Tuambie kinachokusumbua zaidi sasa hivi, kabla hatujaanza kujenga."
@@ -143,12 +149,6 @@ export function ProductsSection() {
         background="bg-vikoba"
         question="Uko kwenye kikoba? Tuambie mnavyotunza daftari lenu na wapi makosa hutokea."
         action="Tuambie kuhusu kikoba chako"
-      />
-      <PlannedChapter
-        product={NYUMBA}
-        background="bg-nyumba"
-        question="Una wapangaji? Tuambie unavyofuatilia kodi kwa sasa."
-        action="Tuambie kuhusu nyumba zako"
       />
     </section>
   );

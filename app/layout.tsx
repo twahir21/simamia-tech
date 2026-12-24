@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Righteous, SN_Pro } from "next/font/google";
-import { COMPANY_NAME } from "@/const/company";
+import { COMPANY_NAME, SITE_URL } from "@/const/company";
 import "./globals.css";
 
 const righteous = Righteous({
@@ -14,10 +14,11 @@ const snPro = SN_Pro({
   subsets: ["latin"],
 });
 
+/** Shared by all pages. Titles, canonical links and previews are set per page. */
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: COMPANY_NAME,
-  description:
-    "Tunajenga programu za simu, tovuti na mifumo ya biashara kwa Tanzania. Watengenezaji wa Simamia App na Simamia Chombo.",
+  applicationName: COMPANY_NAME,
 };
 
 export default function RootLayout({

@@ -5,7 +5,7 @@ export const FOUNDER = {
   alias: "BlackCoder",
   role: "Mwanzilishi na Mhandisi Mkuu",
   location: "Dar es Salaam, Tanzania",
-  photo: "/twahir.webp",
+  photo: "/twahir-sudy.webp",
   cv: "/CV_Twahir.pdf" as string | null,
   card: "/Kadi_Twahir_Sudy.pdf",
   email: CONTACT_EMAIL,

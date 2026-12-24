@@ -30,10 +30,10 @@ export function FounderSection() {
         <Image
           src={FOUNDER.photo}
           alt={`Picha ya ${FOUNDER.name}`}
-          width={360}
-          height={349}
+          width={1000}
+          height={1052}
           sizes="320px"
-          className="rise order-first h-auto w-full max-w-[15rem] rounded-2xl lg:order-none lg:max-w-[20rem]"
+          className="rise order-first h-auto w-full max-w-[15rem] rounded-2xl ring-1 ring-navy/15 lg:order-none lg:max-w-[20rem]"
         />
       </div>
     </section>
