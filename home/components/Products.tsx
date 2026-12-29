@@ -8,7 +8,7 @@ import { buttonGhost, buttonLight, buttonRow } from "@/components/buttons";
 import { WHATSAPP_HREF } from "@/const/contact";
 import { PRODUCTS, type Product } from "@/const/products";
 
-const [APP, CHOMBO, NYUMBA, SKULI, VIKOBA] = PRODUCTS;
+const [APP, CHOMBO, NYUMBA, SKULI, VIKOBA, KAZI, FOLENI, FUNDI] = PRODUCTS;
 
 /** Small screens: the icon stands beside the name and status. Large: above them. */
 const heading = "max-lg:flex max-lg:items-center max-lg:gap-4";
@@ -64,7 +64,7 @@ interface PlannedChapterProps {
 }
 
 /**
- * A product with nothing to show yet: it asks future customers to talk to us.
+ * A product without screens on this page: it asks future customers to talk to us.
  * Small screens show these as a plain light list, so that the two products with
  * something to show stand out.
  */
@@ -167,6 +167,24 @@ export function ProductsSection() {
         background="lg:bg-vikoba"
         question="Uko kwenye kikoba? Tuambie mnavyotunza daftari lenu na wapi makosa hutokea."
         action="Tuambie kuhusu kikoba chako"
+      />
+      <PlannedChapter
+        product={KAZI}
+        background="lg:bg-kazi"
+        question="Unahitaji wafanyakazi wa siku au wa zamu? Tuambie unavyowapata kwa sasa."
+        action="Tuambie kuhusu biashara yako"
+      />
+      <PlannedChapter
+        product={FOLENI}
+        background="lg:bg-foleni"
+        question="Wateja wako wanasubiri kwenye foleni? Tuambie mnavyowaita kwa sasa."
+        action="Tuambie kuhusu foleni yako"
+      />
+      <PlannedChapter
+        product={FUNDI}
+        background="lg:bg-fundi"
+        question="Wewe ni fundi, au unatafuta fundi mara kwa mara? Tuambie mnavyokubaliana bei kwa sasa."
+        action="Tuambie kuhusu kazi zako"
       />
     </section>
   );

@@ -4,7 +4,7 @@ The company website, in Swahili. It presents our products and client work, and b
 
 ## Products
 
-Built and launched in this order:
+Launched in this order. Kazi, Foleni and Fundi joined on 2026-12-29 (before: KaziLeo, QueueFlow and FundiTrust); their launch order is not decided:
 
 | # | Product | For | What it does | Status |
 |---|---|---|---|---|
@@ -13,6 +13,9 @@ Built and launched in this order:
 | 3 | Simamia Nyumba | Owners of houses, rooms and shop frames | Who has paid rent, who is late and which contracts are ending | Planned |
 | 4 | Simamia Skuli | Schools in Tanzania | School management | Planned |
 | 5 | Simamia Vikoba | Local savings groups | Replaces the group's notebook with clear records | Planned |
+| 6 | Simamia Kazi | Day and shift workers, and their employers | Jobs with the pay shown first, attendance and payment records | Working MVP, no pilot yet |
+| 7 | Simamia Foleni | Clinics, banks, colleges and offices | Queue numbers on the phone, and calling the next person | Working MVP, no pilot yet |
+| 8 | Simamia Fundi | Customers and fundis | Verified fundis, and a price that changes only if the customer agrees | Working MVP, no pilot yet |
 
 ### Simamia Vikoba: what it is and is not
 

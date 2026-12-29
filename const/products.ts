@@ -44,4 +44,25 @@ export const PRODUCTS: Product[] = [
       "Kwa vikoba vya mtaani vinavyotumia daftari. Itatunza rekodi za hisa, mikopo, faini na mgao, na kila mwanachama ataona zake. Pesa zinabaki kwenye kikundi.",
     status: "Ipo kwenye mipango",
   },
+  {
+    name: "Simamia Kazi",
+    logo: "/logos/kazi.svg",
+    description:
+      "Kazi za siku na za zamu. Mfanyakazi anaona malipo kabla ya kuomba, na mwajiri analipa ada kwa waliofika tu.",
+    status: "Inakuja hivi karibuni",
+  },
+  {
+    name: "Simamia Foleni",
+    logo: "/logos/foleni.svg",
+    description:
+      "Kwa kliniki, benki, vyuo na ofisi. Mteja anachukua namba kwa simu na kuona makadirio ya muda wa kusubiri. Mhudumu anamwita anayefuata kwa kubonyeza mara moja.",
+    status: "Inakuja hivi karibuni",
+  },
+  {
+    name: "Simamia Fundi",
+    logo: "/logos/fundi.svg",
+    description:
+      "Mafundi waliothibitishwa. Bei inaandikwa kabla kazi haijaanza, na haipandi bila mteja kukubali.",
+    status: "Inakuja hivi karibuni",
+  },
 ];
