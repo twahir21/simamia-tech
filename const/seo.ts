@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { COMPANY_NAME, COMPANY_SHORT_NAME, SITE_URL } from "./company";
 import { CONTACT_EMAIL, PHONE_DISPLAY } from "./contact";
 import { FOUNDER, FOUNDER_SKILLS, FOUNDER_SOCIALS } from "./founder";
+import { productPath, type Product } from "./products";
 import { SERVICES, servicePath, type Service } from "./services";
 
 interface Page {
@@ -72,6 +73,12 @@ export const serviceJsonLd = (s: Service) => ({
       })),
     },
   ],
+});
+
+/** Only the path: these products are not on sale yet, so they are not described as finished apps. */
+export const productJsonLd = (p: Product) => ({
+  "@context": "https://schema.org",
+  "@graph": [breadcrumb(p.name, productPath(p))],
 });
 
 export const APP_JSON_LD = {

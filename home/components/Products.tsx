@@ -6,7 +6,7 @@ import { RailLine } from "@/components/BrandLine";
 import { Phone } from "@/components/Phone";
 import { buttonGhost, buttonLight, buttonRow } from "@/components/buttons";
 import { WHATSAPP_HREF } from "@/const/contact";
-import { PRODUCTS, type Product } from "@/const/products";
+import { PRODUCTS, productPath, type Product } from "@/const/products";
 
 const [APP, CHOMBO, NYUMBA, SKULI, VIKOBA, KAZI, FOLENI, FUNDI] = PRODUCTS;
 
@@ -56,6 +56,9 @@ function ProductLink({ href, className = buttonLight, children }: { href: string
 const chapter =
   "chapter relative grid items-center overflow-hidden px-6 md:px-[8%] lg:h-svh lg:min-h-[42rem] lg:gap-16 lg:pb-12 lg:pt-24";
 
+/** Small screens: a button of a planned product is a plain link. */
+const plannedLink = "max-lg:border-0! max-lg:bg-transparent! max-lg:px-0! max-lg:text-simamia!";
+
 interface PlannedChapterProps {
   product: Product;
   background: string;
@@ -64,7 +67,8 @@ interface PlannedChapterProps {
 }
 
 /**
- * A product without screens on this page: it asks future customers to talk to us.
+ * A product without screens on this page: it links to its demo and asks future
+ * customers to talk to us.
  * Small screens show these as a plain light list, so that the two products with
  * something to show stand out.
  */
@@ -85,10 +89,16 @@ function PlannedChapter({ product, background, question, action }: PlannedChapte
         <p>{product.description}</p>
         {/* Small screens: the link below asks the same thing. */}
         <p className="mt-4 max-lg:hidden">{question}</p>
-        <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className={`mt-1 max-lg:-mb-2 max-lg:bg-transparent! max-lg:px-0! max-lg:text-simamia lg:mt-8 ${buttonLight}`}>
-          <FaWhatsapp aria-hidden className="h-5 w-5" />
-          {action}
-        </a>
+        <div className="mt-1 flex flex-wrap gap-x-6 max-lg:-mb-2 lg:mt-8 lg:gap-3">
+          <Link href={productPath(product)} className={`${plannedLink} ${buttonLight}`}>
+            Jaribu simu ya mfano
+            <ArrowRight aria-hidden className="h-5 w-5" />
+          </Link>
+          <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className={`${plannedLink} ${buttonGhost}`}>
+            <FaWhatsapp aria-hidden className="h-5 w-5" />
+            {action}
+          </a>
+        </div>
       </div>
     </article>
   );
@@ -105,7 +115,7 @@ export function ProductsSection() {
         <RailLine reveal="" className="text-white/60 max-lg:hidden" />
         <ChapterText product={APP}>
           <div className={buttonRow}>
-            <Link href="/simamia-app" className={buttonLight}>
+            <Link href={productPath(APP)} className={buttonLight}>
               Tazama inavyofanya kazi
               <ArrowRight aria-hidden className="h-5 w-5" />
             </Link>
@@ -135,7 +145,15 @@ export function ProductsSection() {
       <article className={`${chapter} gap-7 bg-chombo py-10 lg:grid-cols-[1fr_1.25fr]`}>
         <RailLine reveal="" className="text-white/60 max-lg:hidden" />
         <ChapterText product={CHOMBO}>
-          <ProductLink href={CHOMBO.href!} className={`max-sm:w-full ${buttonLight}`}>Tazama Simamia Chombo</ProductLink>
+          <div className={buttonRow}>
+            <Link href={productPath(CHOMBO)} className={buttonLight}>
+              Jaribu simu ya mfano
+              <ArrowRight aria-hidden className="h-5 w-5" />
+            </Link>
+            <ProductLink href={CHOMBO.href!} className={buttonGhost}>
+              Fungua chombo.simamia.co.tz
+            </ProductLink>
+          </div>
         </ChapterText>
         <figure className="-mr-6 md:-mr-[calc(8vw+2rem)]">
           <Image

@@ -47,6 +47,12 @@ body {
   outline-color: #ffffff;
 }
 
+/* The demo phone is a light screen inside a coloured section. */
+.demo-phone :focus-visible {
+  outline-color: var(--color-sky);
+  outline-offset: 1px;
+}
+
 [id] {
   scroll-margin-top: 4.5rem;
 }

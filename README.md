@@ -41,12 +41,15 @@ Built with Next.js 16, React 19, Tailwind CSS 4, GSAP and Lenis.
 
 | Path | Contents |
 |---|---|
-| `app/` | Pages: home, `/founder`, `/simamia-app`, `/huduma/<slug>` |
+| `app/` | Pages: home, `/founder`, `/simamia-app`, `/simamia-<product>` (the other seven), `/huduma/<slug>` |
 | `home/components/` | Sections of the home page and the Simamia App story |
 | `components/` | Shared parts: navbar, footer, scrolling, back-to-top button |
+| `components/demo/` | The clickable demo phones, one file per product. Sample data only |
 | `const/` | Text and data: products, services, client work, contacts, founder, SEO |
 | `public/` | Images, logos and downloads |
 | `brand/` | Source logos and the business card |
 | `PRODUCT.md` | Audience, voice and brand rules |
 
 To change the product order, edit `const/products.ts` and the matching list and sections in `home/components/Products.tsx`.
+
+To change a product page, edit its text in `const/productPages.ts` and its phone in `components/demo/`. The demos follow the wording and the money rules of the real apps, so change them when an app changes. Keep the line that says names and numbers are not real.
