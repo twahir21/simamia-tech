@@ -8,7 +8,7 @@ import { buttonGhost, buttonLight, buttonRow } from "@/components/buttons";
 import { WHATSAPP_HREF } from "@/const/contact";
 import { PRODUCTS, productPath, type Product } from "@/const/products";
 
-const [APP, CHOMBO, NYUMBA, SKULI, VIKOBA, KAZI, FOLENI, FUNDI] = PRODUCTS;
+const [APP, CHOMBO, NYUMBA, SKULI, VIKOBA, KAZI, FOLENI, FUNDI, JENGO] = PRODUCTS;
 
 /** Small screens: the icon stands beside the name and status. Large: above them. */
 const heading = "max-lg:flex max-lg:items-center max-lg:gap-4";
@@ -203,6 +203,12 @@ export function ProductsSection() {
         background="lg:bg-fundi"
         question="Wewe ni fundi, au unatafuta fundi mara kwa mara? Tuambie mnavyokubaliana bei kwa sasa."
         action="Tuambie kuhusu kazi zako"
+      />
+      <PlannedChapter
+        product={JENGO}
+        background="lg:bg-jengo"
+        question="Unajenga ukiwa mbali? Tuambie unavyofuatilia pesa na vifaa kwa sasa."
+        action="Tuambie kuhusu ujenzi wako"
       />
     </section>
   );

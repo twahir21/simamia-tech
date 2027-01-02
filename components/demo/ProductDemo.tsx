@@ -15,6 +15,7 @@ const DEMOS: Record<string, ComponentType<DemoProps>> = {
   "simamia-kazi": dynamic(() => import("./Kazi")),
   "simamia-foleni": dynamic(() => import("./Foleni")),
   "simamia-fundi": dynamic(() => import("./Fundi")),
+  "simamia-jengo": dynamic(() => import("./Jengo")),
 };
 
 /** Two cells of the page's grid: what to try, and the phone. */

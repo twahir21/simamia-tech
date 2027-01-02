@@ -77,4 +77,12 @@ export const PRODUCTS: Product[] = [
       "Mafundi waliothibitishwa. Bei inaandikwa kabla kazi haijaanza, na haipandi bila mteja kukubali.",
     status: "Inakuja hivi karibuni",
   },
+  {
+    name: "Simamia Jengo",
+    slug: "simamia-jengo",
+    logo: "/logos/jengo.svg",
+    description:
+      "Kwa wanaojenga nyumba au jengo. Jua pesa na vifaa vya ujenzi vimekwenda wapi: risiti ya kila ununuzi, na mtu wa pili anayehesabu vilivyofika.",
+    status: "Inakuja hivi karibuni",
+  },
 ];

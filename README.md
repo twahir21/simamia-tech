@@ -4,7 +4,7 @@ The company website, in Swahili. It presents our products and client work, and b
 
 ## Products
 
-Launched in this order. Kazi, Foleni and Fundi joined on 2026-12-29 (before: KaziLeo, QueueFlow and FundiTrust); their launch order is not decided:
+Launched in this order. Kazi, Foleni and Fundi joined on 2026-12-29 (before: KaziLeo, QueueFlow and FundiTrust); their launch order is not decided. Jengo joined on 2027-01-02:
 
 | # | Product | For | What it does | Status |
 |---|---|---|---|---|
@@ -16,6 +16,7 @@ Launched in this order. Kazi, Foleni and Fundi joined on 2026-12-29 (before: Kaz
 | 6 | Simamia Kazi | Day and shift workers, and their employers | Jobs with the pay shown first, attendance and payment records | Working MVP, no pilot yet |
 | 7 | Simamia Foleni | Clinics, banks, colleges and offices | Queue numbers on the phone, and calling the next person | Working MVP, no pilot yet |
 | 8 | Simamia Fundi | Customers and fundis | Verified fundis, and a price that changes only if the customer agrees | Working MVP, no pilot yet |
+| 9 | Simamia Jengo | People building a house or other building | Where the money and materials went, with a second person confirming deliveries | Version 1, no pilot yet |
 
 ### Simamia Vikoba: what it is and is not
 
@@ -41,7 +42,7 @@ Built with Next.js 16, React 19, Tailwind CSS 4, GSAP and Lenis.
 
 | Path | Contents |
 |---|---|
-| `app/` | Pages: home, `/founder`, `/simamia-app`, `/simamia-<product>` (the other seven), `/huduma/<slug>` |
+| `app/` | Pages: home, `/founder`, `/simamia-app`, `/simamia-<product>` (the other eight), `/huduma/<slug>` |
 | `home/components/` | Sections of the home page and the Simamia App story |
 | `components/` | Shared parts: navbar, footer, scrolling, back-to-top button |
 | `components/demo/` | The clickable demo phones, one file per product. Sample data only |

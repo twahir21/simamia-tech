@@ -132,4 +132,20 @@ export const PRODUCT_PAGES: ProductPage[] = [
     action: "Tuambie kuhusu kazi zako",
     whatsapp: "Habari, ninataka kujua zaidi kuhusu Simamia Fundi.",
   },
+  {
+    product: product("simamia-jengo"),
+    tint: "[--product:var(--color-jengo)]",
+    heading: "Jua pesa ya ujenzi imekwenda wapi.",
+    description:
+      "Simamia Jengo inamwonyesha mwenye ujenzi pesa na vifaa vyake vimekwenda wapi. Jaribu simu ya mfano: tuma pesa, nunua saruji na uhesabu iliyofika.",
+    tasks: ["Andika pesa uliyotuma kama mmiliki", "Nunua saruji kama fundi mkuu", "Hesabu mifuko iliyofika kama mhakiki"],
+    features: [
+      { heading: "Pesa isiyoelezwa", text: "Ununuzi bila picha ya risiti, au vifaa ambavyo havijathibitishwa kufika, vinaonekana juu kabisa kwenye simu yako." },
+      { heading: "Aliyenunua hathibitishi", text: "Mtu wa pili anahesabu vifaa vilivyofika na kuvipiga picha. Fundi mkuu hawezi kuthibitisha alichonunua." },
+      { heading: "Rekodi hazipotei", text: "Kosa linafutwa kwa kuandika sababu, na rekodi inabaki ikionekana. App inafanya kazi hata bila intaneti." },
+    ],
+    limit: "Simamia Jengo haishiki wala kuhamisha pesa. Inafanya udanganyifu uwe mgumu, lakini haiwezi kuwazuia watu wawili wanaoshirikiana.",
+    action: "Tuambie kuhusu ujenzi wako",
+    whatsapp: "Habari, nina ujenzi unaoendelea na ninataka kujua zaidi kuhusu Simamia Jengo.",
+  },
 ];
