@@ -58,7 +58,7 @@ The TZS 3,600 sale: azam 1 x 600 and doffi 3 x 1,000, paid in cash. It appears i
 
 ## Scenes
 
-Swahili copy is a draft for the user to correct. Source paths are relative to `/home/hkb/Documents/Simamia/Simamia_App/`.
+Swahili copy is a draft for the user to correct. Source paths are relative to `/home/hkb/Documents/Simamia/simamia_app/`.
 
 | # | Heading | Sentence | Visual | Skill label | Source |
 |---|---|---|---|---|---|
